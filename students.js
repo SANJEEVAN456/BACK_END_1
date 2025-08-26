@@ -61,5 +61,20 @@ app.delete('/deletebyroll', async (req, res) => {
     }
 })
 // Student.findOneAndDelete({rollno})
+app.put('/updatestudent', async (req, res) => {
+    const { rollno, name, age, department } = req.body;
+    try {
+        const updatestudent = await Student.findOneAndUpdate({ rollno }, { name, age, department }, { new: true });
+        if (updatestudent) {
+            res.send("Student Updated");
+        }
+        else {
+            res.status(404).send("Student not Found");
+        }
+    }
+    catch (error) {
+        res.status(500).send("Error updating student");
+    }
+})
 
 app.listen(7000);
